@@ -58,7 +58,14 @@ for (int i = coefficients.length - 1; i >= 0; i--) {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n >= coefficients.length) {
+			double[] newCoefficients = new double[n + 1];
+			for (int i = 0 ; i< coefficients.length; i++) {
+				newCoefficients[i] = coefficients[i];
+			}
+		this.coefficients = newCoefficients;
+		}
+		coefficients[n] = c;
 	}
 
 	/*
@@ -67,8 +74,12 @@ for (int i = coefficients.length - 1; i >= 0; i--) {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxD=Math.max(this.getDegree(), polynomial.getDegree());
+		double [] res = new double[maxD + 1];
+		for (int i = 0; i<= maxD; i++) {
+			res[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(res);
 	}
 
 	/*
@@ -77,8 +88,11 @@ for (int i = coefficients.length - 1; i >= 0; i--) {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] res2 = new double[this.coefficients.length];
+		for(int i=0; i< this.coefficients.length; i++){
+			res2[i] = this.coefficients[i] * a;
+		}
+ 		return new Polynomial(res2);	
 	}
 
 	/*
