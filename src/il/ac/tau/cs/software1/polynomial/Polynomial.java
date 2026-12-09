@@ -5,7 +5,6 @@ package il.ac.tau.cs.software1.polynomial;
  */
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
