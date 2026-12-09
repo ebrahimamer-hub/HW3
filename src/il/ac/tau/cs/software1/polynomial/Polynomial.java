@@ -99,8 +99,11 @@ for (int i = coefficients.length - 1; i >= 0; i--) {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double sum=0.0;
+		for (int i =0; i<this.coefficients.length; i++){
+			sum += this.coefficients[i] * Math.pow(x, i);
+		}
+		return sum;
 	}
 
 	/*
